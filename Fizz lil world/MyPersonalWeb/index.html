@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: white;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 15px;
+  z-index: 1000;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: gold;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+}
+
+.crown {
+  width: 120px;
+  height: 120px;
+  background: gold;
+  border-radius: 20px;
+  box-shadow: 0 0 40px gold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  color: black;
+  z-index: 2;
+}
+
+.orbit {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  animation: rotate 15s linear infinite;
+}
+
+.icon {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: #1e293b;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  transition: 0.3s;
+}
+
+.icon:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 20px white;
+}
+
+.icon:nth-child(1) { top: 0; left: 50%; transform: translate(-50%, -50%); }
+.icon:nth-child(2) { top: 50%; left: 100%; transform: translate(-50%, -50%); }
+.icon:nth-child(3) { top: 100%; left: 50%; transform: translate(-50%, -50%); }
+.icon:nth-child(4) { top: 50%; left: 0; transform: translate(-50%, -50%); }
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* SECTIONS */
+section {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+  font-size: 32px;
+}
+
+/* ABOUT */
+.about p {
+  max-width: 700px;
+  margin: auto;
+  color: #cbd5f5;
+  line-height: 1.6;
+}
+
+/* PROJECTS */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+/* CONTACT */
+.contact form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact input,
+.contact textarea {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+}
+
+.contact button {
+  padding: 10px;
+  border: none;
+  background: gold;
+  color: black;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.contact button:hover {
+  background: orange;
+}
+
+/* SMOOTH SCROLL */
+html {
+  scroll-behavior: smooth;
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="crown">👑</div>
+  <div class="orbit">
+    <div class="icon">JS</div>
+    <div class="icon">CSS</div>
+    <div class="icon">PY</div>
+    <div class="icon">HTML</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <h2>About Me</h2>
+  <p>
+    I am a passionate and curious developer with a strong interest in web development and programming.
+    I enjoy building interactive and visually appealing applications. I work with JavaScript, Python,
+    HTML, and CSS, and I am always learning new technologies to improve my skills. I like solving
+    problems and turning ideas into real projects.
+  </p>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="project-card">
+      <h3>Project 1</h3>
+      <p>Simple web app built with JavaScript.</p>
+    </div>
+    <div class="project-card">
+      <h3>Project 2</h3>
+      <p>Python automation project.</p>
+    </div>
+    <div class="project-card">
+      <h3>Project 3</h3>
+      <p>Responsive website using HTML & CSS.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2>Contact Me</h2>
+  <form onsubmit="sendMessage(event)">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+<script>
+function sendMessage(e) {
+  e.preventDefault();
+  alert("Message sent! (Demo only)");
+}
+</script>
+
+</body>
+</html>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+emailjs.init("arQ3lk5uy9D1YjW-x"); // replace with your key
+
+function sendMessage(e) {
+  e.preventDefault();
+
+  const name = document.querySelector("input[type=text]").value;
+  const email = document.querySelector("input[type=email]").value;
+  const message = document.querySelector("textarea").value;
+
+  emailjs.send("service_@vkxzil", "template_@vkxzil", {
+    name: name,
+    email: email,
+    message: message
+  })
+  .then(() => {
+    alert("Message sent successfully!");
+    e.target.reset(); // clears form
+  })
+  .catch((err) => {
+    alert("Oops! Something went wrong...");
+    console.error(err);
+  });
+}
+</script>
